@@ -1,5 +1,6 @@
 import sys
 import os
+from PyQt6.QtSql import QSqlDatabase
 
 from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QTabWidget,
@@ -8,7 +9,7 @@ from PyQt6.QtWidgets import (
 
 from riwayat_transaksi import halaman_riwayat
 from daftar_pelanggan import halaman_pelanggan
-# from pembelian_pulsa import halaman_pembelian
+from pembelian_pulsa import halaman_pembelian
 from detail_transaksi import halaman_detail
 from database import buat_database
 
@@ -22,15 +23,13 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("Penjualan Pulsa")
         self.setGeometry(300,300,500,600)
 
-        if not os.path.exists("penjualan_pulsa.sqlite"):
-            buat_database()
 
             
         # Membuat halaman
         self.riwayat = halaman_riwayat()
         self.pelanggan = halaman_pelanggan()
-        # self.pembelian = halaman_pembelian()
-        self.detail, self.label_id = halaman_detail()
+        self.pembelian = halaman_pembelian()
+        self.detail = halaman_detail()
 
         # Membuat tab
         self.tabs = QTabWidget()
@@ -38,7 +37,7 @@ class MainWindow(QMainWindow):
 
         self.tabs.addTab(self.riwayat, "Riwayat")
         self.tabs.addTab(self.pelanggan, "Pelanggan")
-        # self.tabs.addTab(self.pembelian, "Pembelian")
+        self.tabs.addTab(self.pembelian, "Pembelian")
         self.tabs.addTab(self.detail, "Detail")
 
         self.setCentralWidget(self.tabs)
@@ -51,16 +50,25 @@ class MainWindow(QMainWindow):
     def buka_pelanggan(self):
         self.tabs.setCurrentWidget(self.pelanggan)
 
-    # def buka_pembelian(self):
-    #     self.tabs.setCurrentWidget(self.pembelian)
+    def buka_pembelian(self):
+        self.tabs.setCurrentWidget(self.pembelian)
 
     def buka_detail(self, id_transaksi):
-        self.label_id.setText(f"ID Transaksi: {id_transaksi}")
+        self.detail.tampilkan(id_transaksi)
         self.tabs.setCurrentWidget(self.detail)
 
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
+
+
+    buat_database()
+
+    db = QSqlDatabase.addDatabase("QSQLITE")
+    db.setDatabaseName("penjualan_pulsa.sqlite")
+    if not db.open():
+        print("Gagal buka database:", db.lastError().text())
+
     window = MainWindow()
     window.show()
     app.exec()

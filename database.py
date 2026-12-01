@@ -50,28 +50,34 @@ def buat_database():
         )
     """)
 
-    
+    cursor.execute("SELECT COUNT(*) FROM pelanggan")
+    if cursor.fetchone()[0] == 0:
+        isi_data(cursor)
+
+    conn.commit()
+    conn.close()
+
+
+def isi_data(cursor):
     cursor.execute("""
         INSERT INTO pelanggan (nama, nomor_hp, operator) VALUES
-        ('Imam Jamaludin',   '083129610626', 'Axis'),
+        ('Imam Jamaludin', '083129610626', 'Axis'),
         ('Ainil Habib',    '085646442556', 'Indosat'),
-        ('Arjuna',    '085706213770', 'Indosat'),
-        ('Bintang',   '0882005120232', 'Smartfren'),
-        ('Atma',  '085159750611', 'Telkomsel')
+        ('Arjuna',         '085706213770', 'Indosat'),
+        ('Bintang',        '0882005120232', 'Smartfren'),
+        ('Atma',           '085159750611', 'Telkomsel')
     """)
 
-    # Insert paket
     cursor.execute("""
         INSERT INTO paket (nama_paket, nominal, harga) VALUES
-        ('Pulsa 5.000',    5000,   6500),
-        ('Pulsa 10.000',   10000,  11500),
-        ('Pulsa 20.000',   20000,  21500),
-        ('Pulsa 25.000',   25000,  26500),
-        ('Pulsa 50.000',   50000,  51500),
-        ('Pulsa 100.000',  100000, 101500)
+        ('Pulsa 5.000',    5000,   7000),
+        ('Pulsa 10.000',   10000,  12000),
+        ('Pulsa 20.000',   20000,  22000),
+        ('Pulsa 25.000',   25000,  27000),
+        ('Pulsa 50.000',   50000,  52000),
+        ('Pulsa 100.000',  100000, 102000)
     """)
 
-    # Insert transaksi
     cursor.execute("""
         INSERT INTO transaksi (tanggal, id_pelanggan, metode_bayar, status) VALUES
         ('2026-11-01', 1, 'Tunai',    'Berhasil'),
@@ -82,22 +88,15 @@ def buat_database():
         ('2026-11-06', 1, 'E-Wallet', 'Berhasil')
     """)
 
-    # Insert detail
     cursor.execute("""
         INSERT INTO detail (id_transaksi, id_paket, harga) VALUES
-        (1, 2, 11500),
-        (2, 3, 26500),
-        (3, 1, 6500),
-        (4, 4, 51500),
-        (5, 5, 101500),
-        (6, 6, 21500)
+        (1, 2, 12000),
+        (2, 3, 22000),
+        (3, 1, 7000),
+        (4, 4, 27000),
+        (5, 5, 52000),
+        (6, 6, 102000)
     """)
-
-    conn.commit()
-    conn.close()
-
-
-
 
 if __name__ == "__main__":
     buat_database()

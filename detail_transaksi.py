@@ -1,90 +1,29 @@
 import sqlite3
-import sys
 
 from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import (
-    QApplication,
-    QWidget,
-    QLabel,
-    QVBoxLayout,
-    QMainWindow,
+    QApplication, QLabel, QPushButton, QVBoxLayout, QWidget
 )
-
-DB_NAME = "pulsa.db"
-
-
-def init_db():
-    conn = sqlite3.connect(DB_NAME)
-    cur = conn.cursor()
-
-
-    data_contoh = [
-        (1, "09/10/2026", "berhasil", "anto", "08123", 12000, "hot promo", 10000),
-        (2, "10/10/2026", "berhasil", "budi", "08567", 22000, "super hemat", 20000),
-        (3, "11/10/2026", "berhasil", "siti", "08999", 17000, "paket gaul", 15000),
-    ]
-
-    for (id_, tgl, status, nama, hp, total, paket, nominal) in data_contoh:
-
-        cur.execute(
-            "INSERT OR IGNORE INTO transaksi VALUES (?, ?, ?, ?, ?, ?)",
-            (id_, tgl, status, nama, hp, total)
-        )
-
-        cur.execute(
-            """INSERT OR IGNORE INTO detail_transaksi
-            (id, transaksi_id, nama_paket, nominal)
-            VALUES (?, ?, ?, ?)""",
-            (id_, id_, paket, nominal)
-        )
-
-    conn.commit()
-    conn.close()
 
 
 def ambil_transaksi(id_transaksi):
-
-    conn = sqlite3.connect(DB_NAME)
-    cur = conn.cursor()
-
-    cur.execute("""
-        SELECT t.id, t.tanggal, t.status, t.nama,
-               t.nomor_hp, t.total_bayar,
-               d.nama_paket, d.nominal
-        FROM transaksi t
-        JOIN detail_transaksi d
-        ON d.transaksi_id = t.id
-        WHERE t.id = ?
-    """, (id_transaksi,))
-
-    row = cur.fetchone()
-
-    conn.close()
-
-    return row
-
-
-def ambil_semua_transaksi():
-
-    conn = sqlite3.connect(DB_NAME)
-    cur = conn.cursor()
-
-    # ASC = urut dari kecil ke besar (1, 2, 3, ...)
-    cur.execute("""
-        SELECT t.id, t.tanggal, t.nama, d.nama_paket,
-               t.total_bayar, t.status
-        FROM transaksi t
-        JOIN detail_transaksi d
-        ON d.transaksi_id = t.id
-        ORDER BY t.id ASC
-    """)
-
-    rows = cur.fetchall()
-
-    conn.close()
-
-    return rows
+    conn = sqlite3.connect("penjualan_pulsa.sqlite")
+    try:
+        cur = conn.cursor()
+        cur.execute("""
+            SELECT t.id_transaksi, t.tanggal, t.status, t.metode_bayar,
+                   pl.nama, pl.nomor_hp,
+                   p.nama_paket, p.nominal, d.harga
+            FROM transaksi t
+            JOIN pelanggan pl ON pl.id_pelanggan = t.id_pelanggan
+            JOIN detail d     ON d.id_transaksi  = t.id_transaksi
+            JOIN paket p      ON p.id_paket      = d.id_paket
+            WHERE t.id_transaksi = ?
+        """, (id_transaksi,))
+        return cur.fetchone()
+    finally:
+        conn.close()
 
 
 def rupiah(angka):
@@ -92,99 +31,70 @@ def rupiah(angka):
 
 
 def halaman_detail():
-
     widget = QWidget()
-
     layout = QVBoxLayout()
+
+    btn_kembali = QPushButton("Kembali")
+
+    def kembali():
+        window = QApplication.activeWindow()
+        window.buka_riwayat()
+
+    btn_kembali.clicked.connect(kembali)
 
     judul = QLabel("Halaman Detail")
     judul.setFont(QFont("Arial", 24))
     judul.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
     label_id = QLabel("ID Transaksi: Belum dipilih")
-
     label_tanggal = QLabel("Tanggal: -")
     label_status = QLabel("Status: -")
+    label_metode = QLabel("Metode Bayar: -")
     label_nama = QLabel("Nama: -")
     label_hp = QLabel("Nomor HP: -")
     label_paket = QLabel("Nama Paket: -")
     label_nominal = QLabel("Nominal: -")
     label_total = QLabel("Total Bayar: -")
 
-    def tampilkan(id_transaksi):
+    semua_label = [label_id, label_tanggal, label_status, label_metode,
+                   label_nama, label_hp, label_paket, label_nominal,
+                   label_total]
 
+    def tampilkan(id_transaksi):
         row = ambil_transaksi(id_transaksi)
 
         if row is None:
-
             label_id.setText("ID Transaksi: Tidak ditemukan")
             label_tanggal.setText("Tanggal: -")
             label_status.setText("Status: -")
+            label_metode.setText("Metode Bayar: -")
             label_nama.setText("Nama: -")
             label_hp.setText("Nomor HP: -")
             label_paket.setText("Nama Paket: -")
             label_nominal.setText("Nominal: -")
             label_total.setText("Total Bayar: -")
-
             return
 
-        (id_, tanggal, status, nama, hp,
-         total, paket, nominal) = row
+        (id_, tanggal, status, metode, nama, hp,
+         paket, nominal, harga) = row
 
         label_id.setText(f"ID Transaksi: {id_}")
         label_tanggal.setText(f"Tanggal: {tanggal}")
         label_status.setText(f"Status: {status}")
+        label_metode.setText(f"Metode Bayar: {metode}")
         label_nama.setText(f"Nama: {nama}")
         label_hp.setText(f"Nomor HP: {hp}")
         label_paket.setText(f"Nama Paket: {paket}")
         label_nominal.setText(f"Nominal: Rp {rupiah(nominal)}")
-        label_total.setText(f"Total Bayar: Rp {rupiah(total)}")
+        label_total.setText(f"Total Bayar: Rp {rupiah(harga)}")
 
+    layout.addWidget(btn_kembali)
     layout.addWidget(judul)
-    layout.addWidget(label_id)
-    layout.addWidget(label_tanggal)
-    layout.addWidget(label_status)
-    layout.addWidget(label_nama)
-    layout.addWidget(label_hp)
-    layout.addWidget(label_paket)
-    layout.addWidget(label_nominal)
-    layout.addWidget(label_total)
+    for lbl in semua_label:
+        layout.addWidget(lbl)
+    layout.addStretch()
 
     widget.setLayout(layout)
-
     widget.tampilkan = tampilkan
 
-    return widget, label_id
-
-
-def buat_window():
-
-    window = QMainWindow()
-
-    window.setWindowTitle("Detail Transaksi")
-    window.resize(560, 560)
-
-    detail, label_id = halaman_detail()
-
-    window.setCentralWidget(detail)
-
-    # Tampilkan transaksi pertama (ganti ID sesuai kebutuhan)
-    detail.tampilkan(1)
-
-    return window
-
-
-def main():
-
-    init_db()
-
-    app = QApplication(sys.argv)
-
-    window = buat_window()
-    window.show()
-
-    app.exec()
-
-
-if __name__ == "__main__":
-    main()
+    return widget
