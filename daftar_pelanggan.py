@@ -1,32 +1,11 @@
-from PyQt6.QtWidgets import QApplication, QWidget, QLabel, QVBoxLayout, QPushButton
-from PyQt6.QtCore import QRegularExpression, Qt, pyqtSignal
+from PyQt6.QtCore import QRegularExpression
 from PyQt6.QtGui import QRegularExpressionValidator
-from PyQt6.QtSql import QSqlQuery
-from PyQt6.QtWidgets import QLineEdit, QGridLayout, QHBoxLayout, QMessageBox
+from PyQt6.QtSql import QSqlQuery, QSqlTableModel
+from PyQt6.QtWidgets import (
+    QApplication, QDataWidgetMapper, QFormLayout, QHBoxLayout, QLabel,
+    QLineEdit, QMessageBox, QPushButton, QVBoxLayout, QWidget
+)
 
-def halaman_pelanggan():
-    widget = QWidget()
-
-    layout = QVBoxLayout()
-
-    btn = QPushButton("Kembali")
-
-    def navigasi():
-        window = QApplication.activeWindow()
-        window.buka_riwayat()
-
-    btn.clicked.connect(navigasi)
-
-    layout.addWidget(btn)
-    layout.addWidget(QLabel("Halaman pelanggan"))
-    buat_tabel_kontak()
-    form = FormKontak()
-    form.kembali.connect(navigasi)
-    layout.addWidget(form)
-    widget.setLayout(layout)
-
-    return widget  
-    
 PREFIX_OPERATOR = {
     "Telkomsel": ["0811", "0812", "0813", "0821", "0822", "0823", "0851", "0852", "0853"],
     "Indosat": ["0814", "0815", "0816", "0855", "0856", "0857", "0858"],
@@ -45,6 +24,7 @@ def cari_operator(nomor):
 
 
 def format_hp(nomor):
+    # nomor disimpan sebagai INTEGER, jadi angka 0 di depan perlu ditambahkan lagi
     if nomor is None:
         return ""
     teks = str(nomor)
@@ -52,6 +32,7 @@ def format_hp(nomor):
 
 
 def buat_tabel_kontak():
+    # database sudah dibuka di database.py, jadi di sini hanya membuat tabel
     q = QSqlQuery()
     q.exec("""CREATE TABLE IF NOT EXISTS kontak (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -60,135 +41,112 @@ def buat_tabel_kontak():
                 operator TEXT)""")
 
 
-class FormKontak(QWidget):
-    kembali = pyqtSignal()
+def halaman_pelanggan():
+    widget = QWidget()
 
-    def __init__(self):
-        super().__init__()
-        self.records = []
-        self.index = 0
-        self.setup_ui()
-        self.muat_data()
+    layout = QVBoxLayout()
 
-    def setup_ui(self):
-        layout = QVBoxLayout(self)
+    btn = QPushButton("Kembali")
 
-        atas = QHBoxLayout()
-        self.btn_kembali = QPushButton("kembali")
-        self.btn_kembali.clicked.connect(self.kembali.emit)
-        atas.addWidget(self.btn_kembali)
-        atas.addStretch()
-        layout.addLayout(atas)
+    def navigasi():
+        window = QApplication.activeWindow()
+        window.buka_riwayat()
 
-        form = QGridLayout()
-        self.input_id = QLineEdit()
-        self.input_nama = QLineEdit()
-        self.input_hp = QLineEdit()
-        self.input_operator = QLineEdit()
-        self.input_id.setEnabled(False)
-        self.input_operator.setEnabled(False)
-        self.input_hp.setValidator(
-            QRegularExpressionValidator(QRegularExpression(r"\d{0,13}"), self)
-        )
-        self.input_hp.textChanged.connect(self.update_operator)
+    btn.clicked.connect(navigasi)
 
-        form.addWidget(QLabel("id"), 0, 0)
-        form.addWidget(self.input_id, 0, 1)
-        form.addWidget(QLabel("nama"), 1, 0)
-        form.addWidget(self.input_nama, 1, 1)
-        form.addWidget(QLabel("nomor hp"), 2, 0)
-        form.addWidget(self.input_hp, 2, 1)
-        form.addWidget(QLabel("operator"), 3, 0)
-        form.addWidget(self.input_operator, 3, 1)
-        layout.addLayout(form)
+    layout.addWidget(btn)
+    layout.addWidget(QLabel("Halaman pelanggan"))
 
-        self.label_posisi = QLabel("")
-        self.label_posisi.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        layout.addWidget(self.label_posisi)
-        layout.addStretch()
+    buat_tabel_kontak()
 
-        aksi_atas = QHBoxLayout()
-        aksi_atas.addStretch()
-        self.btn_tambah = QPushButton("tambah")
-        self.btn_tambah.clicked.connect(self.tambah)
-        aksi_atas.addWidget(self.btn_tambah)
-        layout.addLayout(aksi_atas)
+    # ---- pencarian nama (seperti tableview_querymodel_search) ----
+    cari = QLineEdit()
+    cari.setPlaceholderText("Cari nama...")
+    layout.addWidget(cari)
 
-        bawah = QHBoxLayout()
-        self.btn_sebelumnya = QPushButton("sebelumnya")
-        self.btn_selanjutnya = QPushButton("selanjutnya")
-        self.btn_simpan = QPushButton("simpan perubahan")
-        self.btn_sebelumnya.clicked.connect(self.dispPrevious)
-        self.btn_selanjutnya.clicked.connect(self.dispNext)
-        self.btn_simpan.clicked.connect(self.simpan)
-        bawah.addWidget(self.btn_sebelumnya)
-        bawah.addWidget(self.btn_selanjutnya)
-        bawah.addStretch()
-        bawah.addWidget(self.btn_simpan)
-        layout.addLayout(bawah)
+    # ---- input form (seperti widget_mapper_controls) ----
+    input_id = QLineEdit()
+    input_id.setEnabled(False)
+    input_nama = QLineEdit()
+    input_hp = QLineEdit()
+    input_hp.setValidator(
+        QRegularExpressionValidator(QRegularExpression(r"\d{0,13}"), widget)
+    )
+    input_operator = QLineEdit()
+    input_operator.setEnabled(False)
 
-    def muat_data(self, pilih_id=None):
-        self.records = []
-        q = QSqlQuery()
-        q.exec("SELECT id, nama, nomor_hp, operator FROM kontak ORDER BY id")
-        while q.next():
-            self.records.append((q.value(0), q.value(1), q.value(2), q.value(3)))
-        self.index = 0
-        if pilih_id is not None:
-            for i, rec in enumerate(self.records):
-                if rec[0] == pilih_id:
-                    self.index = i
-        self.tampilkan()
+    form = QFormLayout()
+    form.addRow(QLabel("id"), input_id)
+    form.addRow(QLabel("nama"), input_nama)
+    form.addRow(QLabel("nomor hp"), input_hp)
+    form.addRow(QLabel("operator"), input_operator)
+    layout.addLayout(form)
 
-    def tampilkan(self):
-        if not self.records:
-            self.input_id.clear()
-            self.input_nama.clear()
-            self.input_hp.clear()
-            self.input_operator.clear()
-            self.label_posisi.setText("Belum ada data")
+    # ---- model dan mapper ----
+    model = QSqlTableModel(widget)
+    model.setTable("kontak")
+    model.select()
+
+    mapper = QDataWidgetMapper(widget)
+    mapper.setModel(model)
+    mapper.addMapping(input_id, 0)
+    mapper.addMapping(input_nama, 1)
+    mapper.addMapping(input_hp, 2)
+    mapper.addMapping(input_operator, 3)
+
+    def update_operator(teks):
+        input_operator.setText(cari_operator(teks))
+
+    def tampilkan_hp():
+        row = mapper.currentIndex()
+        if row < 0:
             return
-        id_, nama, nomor, operator = self.records[self.index]
-        self.input_id.setText(str(id_))
-        self.input_nama.setText(nama or "")
-        self.input_hp.setText(format_hp(nomor))
-        self.input_operator.setText(operator or "")
-        self.label_posisi.setText(f"Record {self.index + 1} dari {len(self.records)}")
+        nomor = model.index(row, 2).data()
+        input_hp.setText(format_hp(nomor))
 
-    def update_operator(self, teks):
-        self.input_operator.setText(cari_operator(teks))
+    def cari_nama(teks):
+        aman = teks.replace("'", "''")
+        model.setFilter(f"nama LIKE '%{aman}%'" if aman else "")
+        mapper.toFirst()
 
-    def dispPrevious(self):
-        self.index -= 1
-        if self.index < 0:
-            self.index = 0
-        self.tampilkan()
+    def tambah():
+        row = model.rowCount()
+        model.insertRow(row)
+        mapper.setCurrentIndex(row)
 
-    def dispNext(self):
-        self.index += 1
-        if self.index > len(self.records) - 1:
-            self.index = len(self.records) - 1
-        self.tampilkan()
-
-    def tambah(self):
-        q = QSqlQuery()
-        q.exec("INSERT INTO kontak (nama, nomor_hp, operator) VALUES ('', NULL, '')")
-        self.muat_data(pilih_id=q.lastInsertId())
-
-    def simpan(self):
-        if not self.records:
+    def simpan():
+        row = mapper.currentIndex()
+        if row < 0:
             return
-        nama = self.input_nama.text().strip()
-        hp = self.input_hp.text().strip()
-        if not nama or not hp:
-            QMessageBox.warning(self, "Peringatan", "Nama dan nomor HP harus diisi.")
+        if not input_nama.text().strip() or not input_hp.text().strip():
+            QMessageBox.warning(widget, "Peringatan", "Nama dan nomor HP harus diisi.")
             return
-        id_ = self.records[self.index][0]
-        q = QSqlQuery()
-        q.prepare("UPDATE kontak SET nama = ?, nomor_hp = ?, operator = ? WHERE id = ?")
-        q.addBindValue(nama)
-        q.addBindValue(int(hp))
-        q.addBindValue(cari_operator(hp))
-        q.addBindValue(id_)
-        q.exec()
-        self.muat_data(pilih_id=id_)
+        mapper.submit()
+        model.select()
+        mapper.setCurrentIndex(row)
+
+    input_hp.textChanged.connect(update_operator)
+    cari.textChanged.connect(cari_nama)
+    mapper.currentIndexChanged.connect(tampilkan_hp)
+    mapper.toFirst()
+
+    # ---- tombol navigasi dan aksi ----
+    tombol = QHBoxLayout()
+    btn_sebelumnya = QPushButton("sebelumnya")
+    btn_selanjutnya = QPushButton("selanjutnya")
+    btn_tambah = QPushButton("tambah")
+    btn_simpan = QPushButton("simpan perubahan")
+    btn_sebelumnya.clicked.connect(mapper.toPrevious)
+    btn_selanjutnya.clicked.connect(mapper.toNext)
+    btn_tambah.clicked.connect(tambah)
+    btn_simpan.clicked.connect(simpan)
+    tombol.addWidget(btn_sebelumnya)
+    tombol.addWidget(btn_selanjutnya)
+    tombol.addStretch()
+    tombol.addWidget(btn_tambah)
+    tombol.addWidget(btn_simpan)
+    layout.addLayout(tombol)
+
+    widget.setLayout(layout)
+
+    return widget
