@@ -1,212 +1,122 @@
-from PyQt6.QtWidgets import QApplication, QWidget, QVBoxLayout, QLabel, QPushButton,QtCore, QtGui, QtWidgets
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QFont
+from PyQt6.QtWidgets import (
+    QApplication,
+    QComboBox,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QPushButton,
+    QTableWidget,
+    QTableWidgetItem,
+    QVBoxLayout,
+    QWidget,
+)
 
-class Ui_MainWindow(object):
-    def setupUi(self, MainWindow):
-        MainWindow.setObjectName("MainWindow")
-        MainWindow.resize(384, 488)
-        self.centralwidget = QtWidgets.QWidget(parent=MainWindow)
-        self.centralwidget.setTabletTracking(False)
-        self.centralwidget.setObjectName("centralwidget")
-        self.verticalLayout = QtWidgets.QVBoxLayout(self.centralwidget)
-        self.verticalLayout.setObjectName("verticalLayout")
-        self.horizontalLayout = QtWidgets.QHBoxLayout()
-        self.horizontalLayout.setObjectName("horizontalLayout")
-        self.kembali = QtWidgets.QPushButton(parent=self.centralwidget)
-        self.kembali.setAutoFillBackground(True)
-        self.kembali.setObjectName("kembali")
-        self.horizontalLayout.addWidget(self.kembali)
-        spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Policy.Expanding, QtWidgets.QSizePolicy.Policy.Minimum)
-        self.horizontalLayout.addItem(spacerItem)
-        self.verticalLayout.addLayout(self.horizontalLayout)
-        self.inputhp = QtWidgets.QLineEdit(parent=self.centralwidget)
-        self.inputhp.setEnabled(True)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Policy.Maximum, QtWidgets.QSizePolicy.Policy.Maximum)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.inputhp.sizePolicy().hasHeightForWidth())
-        self.inputhp.setSizePolicy(sizePolicy)
-        self.inputhp.setMaximumSize(QtCore.QSize(4000, 4000))
-        self.inputhp.setAutoFillBackground(True)
-        self.inputhp.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
-        self.inputhp.setObjectName("inputhp")
-        self.verticalLayout.addWidget(self.inputhp)
-        self.label = QtWidgets.QLabel(parent=self.centralwidget)
-        font = QtGui.QFont()
-        font.setPointSize(12)
-        font.setBold(True)
-        self.label.setFont(font)
-        self.label.setLayoutDirection(QtCore.Qt.LayoutDirection.LeftToRight)
-        self.label.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
-        self.label.setObjectName("label")
-        self.verticalLayout.addWidget(self.label)
-        self.tableWidget = QtWidgets.QTableWidget(parent=self.centralwidget)
-        self.tableWidget.setEditTriggers(QtWidgets.QAbstractItemView.EditTrigger.NoEditTriggers)
-        self.tableWidget.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectionBehavior.SelectRows)
-        self.tableWidget.setShowGrid(False)
-        self.tableWidget.setObjectName("tableWidget")
-        self.tableWidget.setColumnCount(2)
-        self.tableWidget.setRowCount(4)
-        item = QtWidgets.QTableWidgetItem()
-        self.tableWidget.setVerticalHeaderItem(0, item)
-        item = QtWidgets.QTableWidgetItem()
-        self.tableWidget.setVerticalHeaderItem(1, item)
-        item = QtWidgets.QTableWidgetItem()
-        self.tableWidget.setVerticalHeaderItem(2, item)
-        item = QtWidgets.QTableWidgetItem()
-        self.tableWidget.setVerticalHeaderItem(3, item)
-        item = QtWidgets.QTableWidgetItem()
-        self.tableWidget.setHorizontalHeaderItem(0, item)
-        item = QtWidgets.QTableWidgetItem()
-        self.tableWidget.setHorizontalHeaderItem(1, item)
-        item = QtWidgets.QTableWidgetItem()
-        font = QtGui.QFont()
-        font.setBold(True)
-        item.setFont(font)
-        self.tableWidget.setItem(0, 0, item)
-        item = QtWidgets.QTableWidgetItem()
-        item.setTextAlignment(QtCore.Qt.AlignmentFlag.AlignTrailing|QtCore.Qt.AlignmentFlag.AlignVCenter)
-        self.tableWidget.setItem(0, 1, item)
-        item = QtWidgets.QTableWidgetItem()
-        font = QtGui.QFont()
-        font.setBold(True)
-        item.setFont(font)
-        self.tableWidget.setItem(1, 0, item)
-        item = QtWidgets.QTableWidgetItem()
-        item.setTextAlignment(QtCore.Qt.AlignmentFlag.AlignTrailing|QtCore.Qt.AlignmentFlag.AlignVCenter)
-        self.tableWidget.setItem(1, 1, item)
-        item = QtWidgets.QTableWidgetItem()
-        font = QtGui.QFont()
-        font.setBold(True)
-        item.setFont(font)
-        self.tableWidget.setItem(2, 0, item)
-        item = QtWidgets.QTableWidgetItem()
-        item.setTextAlignment(QtCore.Qt.AlignmentFlag.AlignTrailing|QtCore.Qt.AlignmentFlag.AlignVCenter)
-        self.tableWidget.setItem(2, 1, item)
-        item = QtWidgets.QTableWidgetItem()
-        font = QtGui.QFont()
-        font.setBold(True)
-        item.setFont(font)
-        self.tableWidget.setItem(3, 0, item)
-        item = QtWidgets.QTableWidgetItem()
-        item.setTextAlignment(QtCore.Qt.AlignmentFlag.AlignTrailing|QtCore.Qt.AlignmentFlag.AlignVCenter)
-        self.tableWidget.setItem(3, 1, item)
-        self.tableWidget.horizontalHeader().setVisible(False)
-        self.tableWidget.horizontalHeader().setStretchLastSection(True)
-        self.tableWidget.verticalHeader().setVisible(False)
-        self.verticalLayout.addWidget(self.tableWidget)
-        self.horizontalLayout_2 = QtWidgets.QHBoxLayout()
-        self.horizontalLayout_2.setObjectName("horizontalLayout_2")
-        self.comboBox_2 = QtWidgets.QComboBox(parent=self.centralwidget)
-        self.comboBox_2.setLayoutDirection(QtCore.Qt.LayoutDirection.LeftToRight)
-        self.comboBox_2.setAutoFillBackground(True)
-        self.comboBox_2.setEditable(False)
-        self.comboBox_2.setObjectName("comboBox_2")
-        self.comboBox_2.addItem("")
-        self.comboBox_2.addItem("")
-        self.comboBox_2.addItem("")
-        self.horizontalLayout_2.addWidget(self.comboBox_2)
-        spacerItem1 = QtWidgets.QSpacerItem(10, 10, QtWidgets.QSizePolicy.Policy.MinimumExpanding, QtWidgets.QSizePolicy.Policy.Minimum)
-        self.horizontalLayout_2.addItem(spacerItem1)
-        self.label_2 = QtWidgets.QLabel(parent=self.centralwidget)
-        font = QtGui.QFont()
-        font.setBold(True)
-        self.label_2.setFont(font)
-        self.label_2.setObjectName("label_2")
-        self.horizontalLayout_2.addWidget(self.label_2)
-        self.lineEdit = QtWidgets.QLineEdit(parent=self.centralwidget)
-        self.lineEdit.setEnabled(False)
-        self.lineEdit.setObjectName("lineEdit")
-        self.horizontalLayout_2.addWidget(self.lineEdit)
-        self.verticalLayout.addLayout(self.horizontalLayout_2)
-        self.pushButton = QtWidgets.QPushButton(parent=self.centralwidget)
-        font = QtGui.QFont()
-        font.setFamily("Nirmala Text")
-        font.setPointSize(14)
-        font.setBold(True)
-        self.pushButton.setFont(font)
-        self.pushButton.setObjectName("pushButton")
-        self.verticalLayout.addWidget(self.pushButton)
-        MainWindow.setCentralWidget(self.centralwidget)
-        self.menubar = QtWidgets.QMenuBar(parent=MainWindow)
-        self.menubar.setGeometry(QtCore.QRect(0, 0, 384, 22))
-        self.menubar.setObjectName("menubar")
-        MainWindow.setMenuBar(self.menubar)
-        self.statusbar = QtWidgets.QStatusBar(parent=MainWindow)
-        self.statusbar.setObjectName("statusbar")
-        MainWindow.setStatusBar(self.statusbar)
+prefix_opretor = {
+    "Telkomsel": ["0814", "0815", "0816", "0855", "0856", "0857", "0858"],
+    "XL": ["0817", "0818", "0819", "0859", "0878", "0877"],
+    "AXIS": ["0838", "0837", "0831", "0832"],
+    "Telkomsel": ["0812", "0813", "0852", "0853", "0821", "0823", "0822", "0851"],
+    "Smartfren": ["0881", "0882", "0883", "0884", "0885", "0886", "0887", "0888"],
+    "Tri": ["0896", "0897", "0898", "0899", "0895"],
+    "by.U": ["085154", "085155", "085156", "085157", "085158"],
+}
 
-        self.retranslateUi(MainWindow)
-        QtCore.QMetaObject.connectSlotsByName(MainWindow)
 
-    def retranslateUi(self, MainWindow):
-        _translate = QtCore.QCoreApplication.translate
-        MainWindow.setWindowTitle(_translate("MainWindow", "MainWindow"))
-        self.kembali.setText(_translate("MainWindow", "Kembali"))
-        self.inputhp.setPlaceholderText(_translate("MainWindow", "Masukkan No HP"))
-        self.label.setText(_translate("MainWindow", "Daftar Paket"))
-        item = self.tableWidget.verticalHeaderItem(0)
-        item.setText(_translate("MainWindow", "1"))
-        item = self.tableWidget.verticalHeaderItem(1)
-        item.setText(_translate("MainWindow", "New Row"))
-        item = self.tableWidget.verticalHeaderItem(2)
-        item.setText(_translate("MainWindow", "2"))
-        item = self.tableWidget.verticalHeaderItem(3)
-        item.setText(_translate("MainWindow", "4"))
-        item = self.tableWidget.horizontalHeaderItem(0)
-        item.setText(_translate("MainWindow", "Paket"))
-        item = self.tableWidget.horizontalHeaderItem(1)
-        item.setText(_translate("MainWindow", "Harga"))
-        __sortingEnabled = self.tableWidget.isSortingEnabled()
-        self.tableWidget.setSortingEnabled(False)
-        item = self.tableWidget.item(0, 0)
-        item.setText(_translate("MainWindow", "5.000"))
-        item = self.tableWidget.item(0, 1)
-        item.setText(_translate("MainWindow", "7.000"))
-        item = self.tableWidget.item(1, 0)
-        item.setText(_translate("MainWindow", "10.000"))
-        item = self.tableWidget.item(1, 1)
-        item.setText(_translate("MainWindow", "12.0000"))
-        item = self.tableWidget.item(2, 0)
-        item.setText(_translate("MainWindow", "15.000"))
-        item = self.tableWidget.item(2, 1)
-        item.setText(_translate("MainWindow", "17.000"))
-        item = self.tableWidget.item(3, 0)
-        item.setText(_translate("MainWindow", "20.000"))
-        item = self.tableWidget.item(3, 1)
-        item.setText(_translate("MainWindow", "22.000"))
-        self.tableWidget.setSortingEnabled(__sortingEnabled)
-        self.comboBox_2.setItemText(0, _translate("MainWindow", "Metode Bayar"))
-        self.comboBox_2.setItemText(1, _translate("MainWindow", "Tunai"))
-        self.comboBox_2.setItemText(2, _translate("MainWindow", "Transfer"))
-        self.label_2.setText(_translate("MainWindow", "Total Bayar"))
-        self.pushButton.setText(_translate("MainWindow", "Bayar"))
+def deteksi_opretor(nomor_hp):
+    prefix = nomor_hp[:4]
+    for operator, daftar_prefix in prefix_opretor.items():
+        if prefix in daftar_prefix:
+            return operator
+    return "Tidak diketahui"
 
 
 def halaman_pembelian():
     widget = QWidget()
+    layout = QVBoxLayout(widget)
 
-    layout = QVBoxLayout()
-
-    btn = QPushButton("Kembali")
-
-    def navigasi():
+    def kembali():
         window = QApplication.activeWindow()
-        window.buka_riwayat()
+        if window:
+            window.buka_riwayat()
 
-    btn.clicked.connect(navigasi)
+    header_layout = QHBoxLayout()
 
-    layout.addWidget(btn)
-    layout.addWidget(QLabel("Halaman pembelian pulsa"))
-    widget.setLayout(layout)
+    tombol_kembali = QPushButton("Kembali")
+
+    tombol_kembali.clicked.connect(kembali)
+    header_layout.addWidget(tombol_kembali)
+    header_layout.addStretch()
+    layout.addLayout(header_layout)
+
+    input_hp = QLineEdit()
+    input_hp.setPlaceholderText("Masukkan nomor HP")
+    input_hp.setAlignment(Qt.AlignmentFlag.AlignCenter)
+    layout.addWidget(input_hp)
+
+    label_paket = QLabel("Daftar Paket Pulsa")
+    label_paket.setFont(QFont("Arial", 14, QFont.Weight.Bold))
+    label_paket.setAlignment(Qt.AlignmentFlag.AlignCenter)
+    layout.addWidget(label_paket)
+
+    daftar_paket = [
+        ("Pulsa 5.000", 7000),
+        ("Pulsa 10.000", 12000),
+        ("Pulsa 20.000", 22000),
+        ("Pulsa 50.000", 52000),
+        ("Pulsa 100.000", 102000),
+    ]
+
+    tabel_paket = QTableWidget(len(daftar_paket), 2)
+    tabel_paket.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+    tabel_paket.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+    tabel_paket.setShowGrid(False)
+    tabel_paket.horizontalHeader().setVisible(False)
+    tabel_paket.verticalHeader().setVisible(False)
+    tabel_paket.horizontalHeader().setStretchLastSection(True)
+
+    font_bold = QFont()
+    font_bold.setBold(True)
+
+    for row, (nominal, harga) in enumerate(daftar_paket):
+        item_paket = QTableWidgetItem(nominal)
+        item_paket.setFont(font_bold)
+
+        item_harga = QTableWidgetItem(f"Rp {harga:,}")
+        item_harga.setTextAlignment(
+            Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
+        )
+
+        tabel_paket.setItem(row, 0, item_paket)
+        tabel_paket.setItem(row, 1, item_harga)
+
+    layout.addWidget(tabel_paket)
+
+    pembayaran_layout = QHBoxLayout()
+
+    metode_bayar = QComboBox()
+    metode_bayar.addItems(["Transfer", "Tunai"])
+    pembayaran_layout.addWidget(metode_bayar)
+
+    label_total = QLabel("Total bayar")
+    label_total.setFont(font_bold)
+    pembayaran_layout.addWidget(label_total)
+
+    input_total = QLineEdit()
+    input_total.setEnabled(False)
+    pembayaran_layout.addWidget(input_total)
+
+    layout.addLayout(pembayaran_layout)
+
+    tombol_bayar = QPushButton("Bayar")
+    tombol_bayar.setFont(font_bold)
+    layout.addWidget(tombol_bayar)
+
+    def pilih_paket(row, column):
+        harga_pilih = tabel_paket.item(row, 1).text()
+        input_total.setText(harga_pilih)
+
+    tabel_paket.cellClicked.connect(pilih_paket)
 
     return widget
-
-
-if __name__ == "__main__":
-    import sys
-    app = QtWidgets.QApplication(sys.argv)
-    MainWindow = QtWidgets.QMainWindow()
-    ui = Ui_MainWindow()
-    ui.setupUi(MainWindow)
-    MainWindow.show()
-    sys.exit(app.exec())

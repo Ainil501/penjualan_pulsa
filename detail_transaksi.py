@@ -31,6 +31,7 @@ def rupiah(angka):
 
 
 def halaman_detail():
+
     widget = QWidget()
     layout = QVBoxLayout()
 
