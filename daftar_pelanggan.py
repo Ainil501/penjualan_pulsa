@@ -7,11 +7,13 @@ from PyQt6.QtWidgets import (
 )
 
 PREFIX_OPERATOR = {
-    "Telkomsel": ["0811", "0812", "0813", "0821", "0822", "0823", "0851", "0852", "0853"],
-    "Indosat": ["0814", "0815", "0816", "0855", "0856", "0857", "0858"],
-    "XL": ["0817", "0818", "0819", "0859", "0877", "0878"],
-    "Tri": ["0895", "0896", "0897", "0898", "0899"],
-    "Smartfren": ["0881", "0882", "0883", "0884", "0885", "0886", "0887", "0888", "0889"],
+    "Telkomsel": ["0814", "0815", "0816", "0855", "0856", "0857", "0858"],
+    "XL": ["0817", "0818", "0819", "0859", "0878", "0877"],
+    "AXIS": ["0838", "0837", "0831", "0832"],
+    "Telkomsel": ["0812", "0813", "0852", "0853", "0821", "0823", "0822", "0851"],
+    "Smartfren": ["0881", "0882", "0883", "0884", "0885", "0886", "0887", "0888"],
+    "Tri": ["0896", "0897", "0898", "0899", "0895"],
+    "by.U": ["085154", "085155", "085156", "085157", "085158"],
 }
 
 
@@ -31,15 +33,6 @@ def format_hp(nomor):
     return teks if teks.startswith("0") else "0" + teks
 
 
-def buat_tabel_kontak():
-    # database sudah dibuka di database.py, jadi di sini hanya membuat tabel
-    q = QSqlQuery()
-    q.exec("""CREATE TABLE IF NOT EXISTS kontak (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                nama TEXT,
-                nomor_hp INTEGER,
-                operator TEXT)""")
-
 
 def halaman_pelanggan():
     widget = QWidget()
@@ -56,8 +49,6 @@ def halaman_pelanggan():
 
     layout.addWidget(btn)
     layout.addWidget(QLabel("Halaman pelanggan"))
-
-    buat_tabel_kontak()
 
     # ---- pencarian nama (seperti tableview_querymodel_search) ----
     cari = QLineEdit()
@@ -84,7 +75,7 @@ def halaman_pelanggan():
 
     # ---- model dan mapper ----
     model = QSqlTableModel(widget)
-    model.setTable("kontak")
+    model.setTable("pelanggan")
     model.select()
 
     mapper = QDataWidgetMapper(widget)
