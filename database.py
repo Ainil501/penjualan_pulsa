@@ -50,31 +50,14 @@ def buat_database():
         )
     """)
 
-    conn.commit()
-    conn.close()
-
-
-def isi_data():
-    conn = sqlite3.connect("penjualan_pulsa.sqlite")
-    cursor = conn.cursor()
-
-    cursor.execute("PRAGMA foreign_keys = ON")
-
-    cursor.execute("SELECT COUNT(*) FROM pelanggan")
-    if cursor.fetchone()[0] > 0:
-        print("Data sudah ada, insert dilewati.")
-        conn.close()
-        return
-
-    # Insert pelanggan
+    
     cursor.execute("""
         INSERT INTO pelanggan (nama, nomor_hp, operator) VALUES
-        ('Budi Santoso',   '081234567801', 'Telkomsel'),
-        ('Siti Aminah',    '085234567802', 'Indosat'),
-        ('Agus Wijaya',    '087834567803', 'XL'),
-        ('Dewi Lestari',   '089534567804', 'Tri'),
-        ('Rizky Pratama',  '081334567805', 'Telkomsel'),
-        ('Nur Hidayah',    '085334567806', 'Indosat')
+        ('Imam Jamaludin',   '083129610626', 'Axis'),
+        ('Ainil Habib',    '085646442556', 'Indosat'),
+        ('Arjuna',    '085706213770', 'Indosat'),
+        ('Bintang',   '0882005120232', 'Smartfren'),
+        ('Atma',  '085159750611', 'Telkomsel')
     """)
 
     # Insert paket
@@ -82,10 +65,10 @@ def isi_data():
         INSERT INTO paket (nama_paket, nominal, harga) VALUES
         ('Pulsa 5.000',    5000,   6500),
         ('Pulsa 10.000',   10000,  11500),
+        ('Pulsa 20.000',   20000,  21500),
         ('Pulsa 25.000',   25000,  26500),
         ('Pulsa 50.000',   50000,  51500),
-        ('Pulsa 100.000',  100000, 101500),
-        ('Pulsa 20.000',   20000,  21500)
+        ('Pulsa 100.000',  100000, 101500)
     """)
 
     # Insert transaksi
@@ -112,6 +95,8 @@ def isi_data():
 
     conn.commit()
     conn.close()
+
+
 
 
 if __name__ == "__main__":
