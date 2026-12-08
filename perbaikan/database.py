@@ -66,10 +66,10 @@ def isi_data(cursor):
         INSERT INTO transaksi (tanggal, id_pelanggan, id_paket, metode_bayar, status, total_bayar) VALUES
         ('2026-11-01', 1, 2, 'Tunai',    'Berhasil', 12000),
         ('2026-11-02', 2, 3, 'Transfer', 'Berhasil', 22000),
-        ('2026-11-03', 3, 1, 'E-Wallet', 'Pending',  7000),
+        ('2026-11-03', 3, 1, 'Transfer', 'Pending',  7000),
         ('2026-11-04', 4, 4, 'Tunai',    'Berhasil', 27000),
         ('2026-11-05', 5, 5, 'Transfer', 'Gagal',    52000),
-        ('2026-11-06', 1, 6, 'E-Wallet', 'Berhasil', 102000)
+        ('2026-11-06', 1, 6, 'Transfer', 'Berhasil', 102000)
     """)
 
 
