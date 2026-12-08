@@ -29,7 +29,7 @@ def buat_database():
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS transaksi (
             id_transaksi INTEGER PRIMARY KEY AUTOINCREMENT,
-            tanggal      DATE NOT NULL,
+            tanggal      TEXT NOT NULL,
             id_pelanggan INTEGER NOT NULL,
             id_paket     INTEGER NOT NULL,
             metode_bayar TEXT NOT NULL,
