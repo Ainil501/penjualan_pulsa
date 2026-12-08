@@ -40,38 +40,35 @@ def buat_database(cursor):
 
     cursor.execute("SELECT COUNT(*) FROM pelanggan")
     if cursor.fetchone()[0] == 0:
-        isi_data(cursor)
+        cursor.execute("""
+                INSERT INTO pelanggan (nama, nomor_hp) VALUES
+                ('Imam Jamaludin', '083129610626'),
+                ('Ainil Habib',    '085646442556'),
+                ('Arjuna',         '085706213770'),
+                ('Bintang',        '0882005120232'),
+                ('Atma',           '085159750611')
+        """)
+
+    cursor.execute("SELECT COUNT(*) FROM paket")
+    if cursor.fetchone()[0] == 0:
+        cursor.execute("""
+                INSERT INTO paket (nominal) VALUES
+                (5000), (10000), (20000), (25000), (50000), (100000)
+            """)
+
+    cursor.execute("SELECT COUNT(*) FROM transaksi")
+    if cursor.fetchone()[0] == 0:
+        cursor.execute("""
+            INSERT INTO transaksi (tanggal, id_pelanggan, id_paket, metode_bayar, status, total_bayar) VALUES
+            ('2026-11-01', 1, 2, 'Tunai',    'Berhasil', 12000),
+            ('2026-11-02', 2, 3, 'Transfer', 'Berhasil', 22000),
+            ('2026-11-03', 3, 1, 'Transfer', 'Pending',  7000),
+            ('2026-11-04', 4, 4, 'Tunai',    'Berhasil', 27000),
+            ('2026-11-05', 5, 5, 'Transfer', 'Gagal',    52000),
+            ('2026-11-06', 1, 6, 'Transfer', 'Berhasil', 102000)
+        """)
 
     conn.commit()
-
-
-def isi_data(cursor):
-    cursor.execute("""
-        INSERT INTO pelanggan (nama, nomor_hp) VALUES
-        ('Imam Jamaludin', '083129610626'),
-        ('Ainil Habib',    '085646442556'),
-        ('Arjuna',         '085706213770'),
-        ('Bintang',        '0882005120232'),
-        ('Atma',           '085159750611')
-    """)
-
-    cursor.execute("""
-        INSERT INTO paket (nominal) VALUES
-        (5000), (10000), (20000), (25000), (50000), (100000)
-    """)
-
-    cursor.execute("""
-        INSERT INTO transaksi (tanggal, id_pelanggan, id_paket, metode_bayar, status, total_bayar) VALUES
-        ('2026-11-01', 1, 2, 'Tunai',    'Berhasil', 12000),
-        ('2026-11-02', 2, 3, 'Transfer', 'Berhasil', 22000),
-        ('2026-11-03', 3, 1, 'Transfer', 'Pending',  7000),
-        ('2026-11-04', 4, 4, 'Tunai',    'Berhasil', 27000),
-        ('2026-11-05', 5, 5, 'Transfer', 'Gagal',    52000),
-        ('2026-11-06', 1, 6, 'Transfer', 'Berhasil', 102000)
-    """)
-
-
-
 
 
 
