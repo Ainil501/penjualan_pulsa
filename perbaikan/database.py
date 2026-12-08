@@ -2,9 +2,7 @@ import sqlite3
 
 NAMA_DB = "penjualan_pulsa.sqlite"
 
-def buat_database():
-    conn = sqlite3.connect(NAMA_DB)
-    cursor = conn.cursor()
+def buat_database(cursor):
 
     cursor.execute("PRAGMA foreign_keys = ON")
 
@@ -75,11 +73,13 @@ def isi_data(cursor):
 
 
 
-buat_database()
-print("Database berhasil dibuat dan data berhasil dimasukkan.")
+
 
 conn = sqlite3.connect(NAMA_DB)
 cursor = conn.cursor()
+
+buat_database(cursor)
+print("Database berhasil dibuat dan data berhasil dimasukkan.")
 
 
 print("\n=== TABEL PELANGGAN ===")
