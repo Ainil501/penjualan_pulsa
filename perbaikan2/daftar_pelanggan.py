@@ -89,7 +89,7 @@ def halaman_pelanggan():
         mapper.setCurrentIndex(row)
 
         input_id.setText(str(row+1))
-        input_nama.clear
+        input_nama.clear()
         input_hp.clear()
         input_operator.clear()
         input_nama.setFocus()
